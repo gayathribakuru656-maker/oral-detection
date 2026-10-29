@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AAROGYA DRISHTI | AI-Assisted Oral Cancer Screening & Tele-Oncology Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="demo-locked">
+
+  <section class="demo-login-screen" id="demoLogin" aria-labelledby="loginTitle">
+    <div class="login-language-control">
+      <label class="sr-only" for="loginLanguage">Select interface language</label>
+      <select class="lang-select" id="loginLanguage" aria-label="Select interface language" onchange="applyLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="or">ଓଡ଼ିଆ (Odia)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="sat">संथाली (Santhali)</option>
+      </select>
+    </div>
+    <div class="login-layout">
+      <div class="login-intro">
+        <div class="login-brand">
+          <div class="logo-badge">👁️</div>
+          <span>AAROGYA DRISHTI</span>
+        </div>
+        <p class="login-eyebrow">FIELD SCREENING <span>•</span> TELE-ONCOLOGY</p>
+        <h1 id="loginTitle">Welcome to Aarogya Drishti</h1>
+        <p class="login-description">A connected care demonstration for early oral health screening and referral workflows in remote communities.</p>
+        <div class="login-workflow">
+          <div><span>01</span> Field screening</div>
+          <div><span>02</span> Clinical triage</div>
+          <div><span>03</span> Specialist care</div>
+        </div>
+      </div>
+      <div class="login-card">
+        <div class="login-card-icon">🔐</div>
+        <span class="login-demo-badge">DEMO ENVIRONMENT</span>
+        <h2>Demo access</h2>
+        <p class="login-card-copy">This page is a visual demo entry screen. Authentication is not connected.</p>
+        <div class="login-warning" role="note">
+          <strong>Do not enter passwords or real patient information.</strong>
+          This demo does not sign you in or protect patient records.
+        </div>
+        <button class="btn-primary btn-block login-continue" type="button" onclick="enterDemo()">
+          Continue to demo <span aria-hidden="true">→</span>
+        </button>
+        <p class="login-footnote">Sample data only · No account or password required</p>
+      </div>
+    </div>
+    <p class="login-legal">AAROGYA DRISHTI <span>•</span> Screening workflow demonstration</p>
+  </section>
+
+  <div class="app-shell" id="appShell">
+  <!-- Top Sticky Navigation Bar -->
+  <header class="top-header">
+    <div class="header-container">
+      <div class="brand-section">
+        <div class="logo-badge">👁️</div>
+        <div class="brand-title">
+          <span>AAROGYA DRISHTI</span>
+          <span class="brand-subtitle">आरोग्य दृष्टि • Tribal Tele-Oncology</span>
+        </div>
+      </div>
+
+      <!-- 4 Roles Switcher -->
+      <nav class="role-switcher-container">
+        <button class="role-btn active role-asha" data-role="asha" onclick="setRole('asha')">
+          <span>👩‍⚕️</span> ASHA / Field Worker
+        </button>
+        <button class="role-btn role-mo" data-role="mo" onclick="setRole('mo')">
+          <span>🩺</span> PHC Medical Officer
+        </button>
+        <button class="role-btn role-spec" data-role="specialist" onclick="setRole('specialist')">
+          <span>🔬</span> Cancer Specialist
+        </button>
+        <button class="role-btn role-admin" data-role="admin" onclick="setRole('admin')">
+          <span>📊</span> Health Admin / GIS
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-secondary demo-home-btn" type="button" onclick="returnToDemoLogin()">Demo Home</button>
+        <div class="sync-badge" id="syncBadge" onclick="toggleOfflineSim()" title="Click to simulate Online / Offline Village mode">
+          <span class="sync-dot"></span>
+          <span class="sync-text">Cloud Sync Active</span>
+        </div>
+
+        <select class="lang-select" id="langSelect" aria-label="Select interface language" onchange="applyLanguage(this.value)">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="or">ଓଡ଼ିଆ (Odia)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="sat">संथाली (Santhali)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <div class="tribal-mission-banner">
+    <span class="banner-tag">NATIONAL TRIBAL ONCOLOGY INITIATIVE</span>
+    <span id="missionText">Bridging the Distance: Early Oral Cancer Detection & Fast-Track Referral in Indigenous Villages</span>
+  </div>
+
+  <!-- Workspace Container -->
+  <main class="main-wrapper">
+
+    <!-- 4-Stage Continuous Workflow Ribbon -->
+    <nav class="workflow-ribbon">
+      <div class="workflow-step current" id="step-asha" onclick="setRole('asha')" style="cursor:pointer;">
+        <div class="step-num">1</div>
+        <div class="step-info">
+          <h4>Field AI Screening</h4>
+          <p>ASHA Mobile App in Hamlet</p>
+        </div>
+      </div>
+      <div class="workflow-step" id="step-mo" onclick="setRole('mo')" style="cursor:pointer;">
+        <div class="step-num">2</div>
+        <div class="step-info">
+          <h4>PHC Doctor Triage</h4>
+          <p>Clinical Validation & Kit</p>
+        </div>
+      </div>
+      <div class="workflow-step" id="step-specialist" onclick="setRole('specialist')" style="cursor:pointer;">
+        <div class="step-num">3</div>
+        <div class="step-info">
+          <h4>Tele-Oncology Hub</h4>
+          <p>Digital Biopsy & Surgery</p>
+        </div>
+      </div>
+      <div class="workflow-step" id="step-admin" onclick="setRole('admin')" style="cursor:pointer;">
+        <div class="step-num">4</div>
+        <div class="step-info">
+          <h4>Epidemiology & Policy</h4>
+          <p>GIS Hotspots & Turnaround</p>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =========================================================================
+         TAB 1: ASHA / FIELD HEALTH WORKER VIEW
+         ========================================================================= -->
+    <section class="tab-content active" id="tab-asha">
+      <div class="dashboard-grid">
+        
+        <!-- Left: Intake & Habit Risk Form -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h3><span>📋</span> Indigenous Patient Intake & Habit History</h3>
+              <p>Supports offline caching in remote tribal pockets without mobile signal</p>
+            </div>
+            <span class="status-pill pending">STEP 1: INTAKE</span>
+          </div>
+          <div class="card-body">
+            <form onsubmit="event.preventDefault(); openReferralModal();">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Patient Full Name <span class="required">*</span></label>
+                  <input type="text" class="form-input" id="patientName" value="Sunita Soren" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">ABHA ID / Tribal Ration Card <span class="required">*</span></label>
+                  <input type="text" class="form-input" id="patientAbha" value="42-8819-3012-9981" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Age & Gender <span class="required">*</span></label>
+                  <div style="display:flex; gap:0.5rem;">
+                    <input type="number" class="form-input" id="patientAge" value="54" style="width: 80px;" required>
+                    <select class="form-select" id="patientGender" style="flex:1;">
+                      <option value="Female" selected>Female</option>
+                      <option value="Male">Male</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Tribal Village / Gram Panchayat <span class="required">*</span></label>
+                  <input type="text" class="form-input" id="patientVillage" value="Baripada Tribal Block, Mayurbhanj" required>
+                </div>
+              </div>
+
+              <!-- Habit Matrix -->
+              <div class="form-group">
+                <label class="form-label">Habits & Substance Exposure (High Correlation with OPMD)</label>
+                <div class="habit-matrix">
+                  <label class="habit-chip selected" onclick="toggleChip(this)">
+                    <input type="checkbox" checked> Betel Quid / Slaked Lime
+                  </label>
+                  <label class="habit-chip selected" onclick="toggleChip(this)">
+                    <input type="checkbox" checked> Khaini / Chewing Tobacco
+                  </label>
+                  <label class="habit-chip selected" onclick="toggleChip(this)">
+                    <input type="checkbox" checked> Raw Areca Nut (Supari)
+                  </label>
+                  <label class="habit-chip" onclick="toggleChip(this)">
+                    <input type="checkbox"> Bidi / Chutta Smoking
+                  </label>
+                  <label class="habit-chip" onclick="toggleChip(this)">
+                    <input type="checkbox"> Gutkha / Pan Masala
+                  </label>
+                  <label class="habit-chip" onclick="toggleChip(this)">
+                    <input type="checkbox"> Mahua / Handia Brew
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Lesion Anatomical Site <span class="required">*</span></label>
+                  <select class="form-select" id="anatomicalSite">
+                    <option value="Right Lateral Border of Tongue" selected>Right Lateral Border of Tongue</option>
+                    <option value="Left Buccal Mucosa">Left Buccal Mucosa (Inner Cheek)</option>
+                    <option value="Right Buccal Mucosa">Right Buccal Mucosa</option>
+                    <option value="Gingivobuccal Sulcus">Gingivobuccal Sulcus (Tobacco pouch)</option>
+                    <option value="Hard & Soft Palate">Hard & Soft Palate</option>
+                    <option value="Floor of Mouth">Floor of Mouth / Ventral Tongue</option>
+                    <option value="Labial Mucosa">Lower / Upper Lip</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mouth Opening (Inter-incisal mm)</label>
+                  <input type="number" class="form-input" id="mouthOpening" value="28" title="Normal: >35mm. <20mm indicates severe OSMF">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Duration of Lesion & Symptoms</label>
+                <input type="text" class="form-input" id="lesionDuration" value="3 months (Non-healing ulcer, indurated borders)">
+              </div>
+
+              <div style="margin-top: 1.5rem;">
+                <button type="submit" class="btn-primary btn-block">
+                  <span>🚀</span> Generate Fast-Track Referral Voucher
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Guided AI Camera & Lesion Analysis Engine -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3><span>📷</span> Oral Image Preview & Sample Cases</h3>
+                <p>Sample findings are simulated; no diagnostic model is connected</p>
+              </div>
+              <span class="badge-risk demo" id="aiRiskBadge">DEMO • SIMULATED</span>
+            </div>
+            <div class="card-body">
+              
+              <!-- Interactive AI Canvas Viewport -->
+              <div class="ai-preview-box">
+                <canvas id="imageCanvas"></canvas>
+                
+                <div class="ai-overlay-controls">
+                  <button type="button" class="overlay-btn" id="btnToggleHeatmap" onclick="toggleHeatmap()">
+                    🔥 Grad-CAM Heatmap
+                  </button>
+                  <button type="button" class="overlay-btn active" id="btnToggleMeasure" onclick="toggleMeasure()">
+                    📏 Calipers
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quick Case Selector -->
+              <div style="margin-top: 0.85rem;">
+                <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+                  Switch Clinical Case Demonstration:
+                </span>
+                <div class="sample-images-bar" aria-label="Sample clinical cases and custom image">
+                  <div class="sample-thumb" onclick="loadSampleCase(0)" title="Case 1: Leukoplakia">
+                    <div style="background:#f3e8ff; width:100%; height:100%; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; color:#6b21a8; text-align:center; padding:4px;">
+                      Case 1<br>Leukoplakia
+                    </div>
+                  </div>
+                  <div class="sample-thumb active" onclick="loadSampleCase(1)" title="Case 2: Ulcer OSCC">
+                    <div style="background:#ffe4e6; width:100%; height:100%; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; color:#9f1239; text-align:center; padding:4px;">
+                      Case 2<br>Ulcer OSCC
+                    </div>
+                  </div>
+                  <div class="sample-thumb" onclick="loadSampleCase(2)" title="Case 3: OSMF">
+                    <div style="background:#fef3c7; width:100%; height:100%; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; color:#92400e; text-align:center; padding:4px;">
+                      Case 3<br>OSMF III
+                    </div>
+                  </div>
+                  <div class="sample-thumb" onclick="loadSampleCase(3)" title="Case 4: Benign Ulcer">
+                    <div style="background:#ecfdf5; width:100%; height:100%; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; color:#065f46; text-align:center; padding:4px;">
+                      Case 4<br>Benign Ulcer
+                    </div>
+                  </div>
+                  <button type="button" class="sample-upload-action" onclick="document.getElementById('fileUploadInput').click()">
+                    <span aria-hidden="true">＋</span>
+                    <span>Use your image</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dropzone -->
+              <button type="button" class="camera-dropzone" onclick="document.getElementById('fileUploadInput').click()">
+                <input type="file" id="fileUploadInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;" onchange="handleUserUpload(this.files[0])">
+                <div style="font-size:2rem;">📸</div>
+                <div style="font-weight:700; font-size:0.92rem;">Capture Intra-Oral Image or Upload Photo</div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Illumination guide active: Clean lens, illuminate tongue/buccal borders</div>
+              </button>
+
+              <!-- AI Inference Metrics -->
+              <div class="ai-results-banner">
+                <div class="image-analysis-notice" id="imageAnalysisStatus" role="status" aria-live="polite">
+                  Sample case only. These findings are simulated; no diagnostic model is connected.
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <strong id="aiClassTitle" style="font-size: 1rem; color: var(--text-main);">
+                      Suspicious Ulcerative Lesion (Suspected OSCC)
+                    </strong>
+                    <div id="aiModelNote" style="font-size: 0.78rem; color: var(--text-muted);">
+                      Simulated sample output — no diagnostic model is connected
+                    </div>
+                  </div>
+                  <div style="text-align: right;">
+                    <span id="aiConfidenceVal" style="font-size: 1.4rem; font-weight: 800; color: var(--text-muted);">94.7%</span>
+                    <div id="aiConfidenceLabel" style="font-size: 0.7rem; color: var(--text-muted);">Simulated sample score</div>
+                  </div>
+                </div>
+
+                <div class="progress-track">
+                  <div class="progress-fill" id="aiConfidenceBar" style="width: 94.7%; background: var(--risk-critical);"></div>
+                </div>
+
+                <div class="findings-grid">
+                  <div class="finding-item">
+                    <span>Site:</span>
+                    <span class="val" id="dispAnatomicalSite">Right Lateral Tongue</span>
+                  </div>
+                  <div class="finding-item">
+                    <span>Mouth Opening:</span>
+                    <span class="val" id="dispMouthOpening">28 mm (Borderline)</span>
+                  </div>
+                  <div class="finding-item" style="grid-column: span 2;">
+                    <span>Reported Habits:</span>
+                    <span class="val" id="dispHabitRisk">Betel quid + Tobacco (25 yrs)</span>
+                  </div>
+                </div>
+
+                <div style="background: #fef2f2; border-left: 4px solid var(--risk-critical); padding: 0.65rem 0.85rem; border-radius: 4px; font-size: 0.8rem; color: #991b1b;">
+                  <strong>Action Directive:</strong> <span id="aiRecommendation">URGENT Fast-Track Tele-Consultation & Wedge Biopsy Kit Dispatch within 48h.</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 2: PHC MEDICAL OFFICER VIEW
+         ========================================================================= -->
+    <section class="tab-content" id="tab-mo">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h3><span>🩺</span> PHC Clinical Triage & Referral Queue</h3>
+            <p>Dr. Ananya Mishra, MO-in-Charge, Koraput Primary Health Centre</p>
+          </div>
+          <button class="btn-secondary" onclick="renderTriageTable()">
+            <span>🔄</span> Refresh Queue
+          </button>
+        </div>
+        <div class="mo-demo-notice">
+          Demo workflow only — sample cases are illustrative. Reviews and kit requests are temporary in this browser and are not sent to a clinic.
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="table-responsive">
+            <table class="med-table">
+              <thead>
+                <tr>
+                  <th>Patient & Village</th>
+                  <th>Lesion Site & Duration</th>
+                  <th>Sample Finding (Simulated)</th>
+                  <th>Status</th>
+                  <th>Clinical Actions</th>
+                </tr>
+              </thead>
+              <tbody id="triageQueueBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Case -->
+      <div class="card" id="moReviewCard">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h3><span>🔬</span> Clinical Review: <span id="moReviewPatientName">Sunita Soren (54y / Female)</span></h3>
+            <p id="moReviewMeta">Village: Baripada Tribal Block, Mayurbhanj | ABHA: 42-8819-3012-9981</p>
+          </div>
+          <div class="mo-review-status">
+            <span class="badge-risk demo" id="moRiskBadge">SAMPLE CASE</span>
+            <span class="status-pill pending" id="moReviewStatus">AWAITING REVIEW</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="dashboard-grid">
+            <div>
+              <h4 style="font-size:0.9rem; margin-bottom:0.5rem; color:var(--text-main);">ASHA Screening Summary (Demo Only):</h4>
+              <p id="moAiSummary" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+                Simulated sample finding — not a diagnosis.
+              </p>
+
+              <div class="mo-form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="moValidationStatus">Clinical validation outcome</label>
+                  <select class="form-select" id="moValidationStatus">
+                    <option value="">Select an outcome</option>
+                    <option value="exam-complete">Examination completed — document findings</option>
+                    <option value="specialist-review">Refer for specialist review</option>
+                    <option value="follow-up">Arrange follow-up assessment</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="moAuxiliaryTest">Auxiliary test recorded (if performed)</label>
+                  <select class="form-select" id="moAuxiliaryTest">
+                    <option value="">Not performed / not recorded</option>
+                    <option value="toluidine-positive">Toluidine blue — positive recorded</option>
+                    <option value="toluidine-negative">Toluidine blue — negative recorded</option>
+                    <option value="lugols-observation">Lugol's iodine — observation recorded</option>
+                    <option value="cytology-observation">Brush cytology — result recorded</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group mo-notes-group">
+                <label class="form-label" for="moExamNotes">Medical officer examination notes</label>
+                <textarea class="form-textarea" id="moExamNotes" placeholder="Enter findings from your examination. Do not enter real patient information in this demo."></textarea>
+              </div>
+
+              <fieldset class="mo-validation-checks">
+                <legend>Validation checklist</legend>
+                <label><input type="checkbox" id="moVisualExam"> Oral visual examination performed</label>
+                <label><input type="checkbox" id="moPalpation"> Lesion palpation assessed</label>
+                <label><input type="checkbox" id="moNodeExam"> Regional lymph nodes assessed</label>
+              </fieldset>
+
+              <div class="mo-form-actions">
+                <button class="btn-primary" type="button" onclick="saveClinicalValidation()">Save clinical validation</button>
+                <span id="moValidationFeedback" class="mo-feedback" role="status" aria-live="polite">No clinical review recorded.</span>
+              </div>
+            </div>
+
+            <div class="mo-next-steps">
+              <div>
+                <h4 style="font-size:0.9rem; margin-bottom:0.75rem; color:var(--text-main);">Order Next Step in Continuous Care:</h4>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">
+                  Review the documented case with the care team. A kit request below is simulated and does not dispatch supplies.
+                </p>
+                <div style="display:flex; flex-direction:column; gap:0.65rem;">
+                  <button class="btn-primary" onclick="setRole('specialist')">
+                    <span>📡</span> Launch Tele-Oncology Video Consultation
+                  </button>
+                  <div class="kit-request-panel">
+                    <div class="kit-stock-line">
+                      <strong>Punch biopsy kit request</strong>
+                      <span class="status-pill demo-stock">Demo stock only</span>
+                    </div>
+                    <p class="kit-request-copy">Kit and laboratory requisition requests are examples only. Follow local clinical protocol and confirm availability outside this demo.</p>
+                    <button class="btn-danger" id="requestKitButton" onclick="orderBiopsyKit()" disabled>
+                      <span>📦</span> Create demo kit request
+                    </button>
+                    <div class="kit-request-status" id="kitRequestStatus" role="status" aria-live="polite">Save a clinical review to enable this demo request.</div>
+                    <div class="kit-request-reference" id="kitRequestReference" hidden>
+                      <span>Demo request ID:</span> <strong id="kitRequestId"></strong>
+                    </div>
+                  </div>
+                  <button class="btn-secondary" onclick="showToast('Habit Cessation SMS & Audio counseling queued for patient in Odia language', 'info')">
+                    <span>🚭</span> Enroll in Indigenous Tobacco Cessation Program
+                  </button>
+                </div>
+              </div>
+
+              <div class="mo-demo-disclaimer">
+                Demo only — not connected to a patient record system, laboratory, inventory, or dispatch service.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 3: TERTIARY TELE-ONCOLOGIST VIEW
+         ========================================================================= -->
+    <section class="tab-content" id="tab-specialist">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h3><span>💻</span> District Tele-Oncology Hub & Tumor Board</h3>
+            <p>Dr. Rajeshwar Rath, Head & Neck Surgical Oncologist, Apex Cancer Centre</p>
+          </div>
+          <span class="status-pill tele-consult">LIVE TELE-LINK READY</span>
+        </div>
+        <div class="card-body">
+          <div class="telecon-container">
+            <div class="video-screen">
+              <div id="teleconPlaceholder" style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+                <div style="font-size:3rem; margin-bottom:0.75rem;">🛰️</div>
+                <h3 style="font-size:1.1rem; color:white;">Encrypted Tele-Oncology Video Hub</h3>
+                <p style="font-size:0.82rem; color:#94a3b8; max-width:400px; margin-top:0.35rem;">
+                  Connect directly with Koraput PHC Doctor and patient Sunita Soren in real-time. Low-bandwidth optimized WebRTC stream.
+                </p>
+                <button class="btn-primary" onclick="startTelecon()" style="margin-top:1.25rem;">
+                  <span>📞</span> Start Tele-Consultation Session
+                </button>
+              </div>
+
+              <div id="teleconActiveScreen" style="display:none; flex-direction:column; justify-content:space-between; height:100%;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                  <div>
+                    <span style="background:rgba(239,68,68,0.9); color:white; font-size:0.75rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:4px;">
+                      ● LIVE ENCRYPTED
+                    </span>
+                    <span style="font-size:0.8rem; color:#cbd5e1; margin-left:0.5rem;" id="callDuration">00:00</span>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:0.85rem; font-weight:700;">PHC Koraput - Room #2</div>
+                    <div style="font-size:0.75rem; color:#94a3b8;">Dr. Ananya Mishra with Patient</div>
+                  </div>
+                </div>
+
+                <div class="video-patient-cam">
+                  <span>🎥 Patient Feed</span>
+                </div>
+
+                <div class="tele-toolbar">
+                  <button class="tele-btn" title="Mute Microphone">🎤</button>
+                  <button class="tele-btn" title="Toggle Camera">📹</button>
+                  <button class="tele-btn" title="Share Screen">🖥️</button>
+                  <button class="tele-btn end-call" onclick="endTelecon()" title="End Call">📞</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="telecon-sidebar">
+              <div class="clinical-docket">
+                <h4>Clinical Summary</h4>
+                <p><strong>Patient:</strong> Sunita Soren (54/F)</p>
+                <p><strong>Diagnosis:</strong> Suspicious OSCC Right Lateral Tongue (cT1 N0 M0)</p>
+                <p><strong>AI Score:</strong> 94.7% High Suspicion</p>
+                <p><strong>Mouth Opening:</strong> 28 mm</p>
+              </div>
+
+              <div class="clinical-docket">
+                <h4>Digital Histopathology</h4>
+                <div style="background:#0f172a; padding:0.75rem; border-radius:6px; margin-top:0.35rem; font-size:0.78rem;">
+                  <span style="color:#38bdf8;">🔬 Punch Biopsy Specimen #PB-2026-904</span><br>
+                  <span>Histology: Well-differentiated squamous cell carcinoma with micro-invasion through basement membrane.</span>
+                </div>
+              </div>
+
+              <div class="clinical-docket">
+                <h4>Oncologist Prescription:</h4>
+                <textarea class="form-textarea" style="background:#0f172a; color:white; border-color:#334155; font-size:0.78rem; min-height:60px;">1. Fast-track admission for Wide Local Excision (WLE) with elective neck dissection. 
+2. Free transport voucher under Chief Minister's Relief Fund.</textarea>
+                <button class="btn-primary btn-block" style="margin-top:0.5rem; font-size:0.8rem;" onclick="showToast('Definitive Surgical Plan & Bed Reservation confirmed at Apex Hospital!', 'success')">
+                  Confirm Surgical Admission
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 4: EPIDEMIOLOGY & ADMIN VIEW
+         ========================================================================= -->
+    <section class="tab-content" id="tab-admin">
+      <div class="kpi-grid">
+        <div class="kpi-card blue">
+          <span class="kpi-title">Total Village Screenings</span>
+          <span class="kpi-value">12,840</span>
+          <span class="kpi-trend up-good">▲ +18.4% this quarter across 42 hamlets</span>
+        </div>
+        <div class="kpi-card red">
+          <span class="kpi-title">High-Risk Lesions Flagged</span>
+          <span class="kpi-value">486</span>
+          <span class="kpi-trend warn">⚠️ 3.78% prevalence rate in tribal belts</span>
+        </div>
+        <div class="kpi-card teal">
+          <span class="kpi-title">Mean Referral Turnaround</span>
+          <span class="kpi-value">4.2 Days</span>
+          <span class="kpi-trend down-good">▼ Down from 45 days baseline</span>
+        </div>
+        <div class="kpi-card amber">
+          <span class="kpi-title">Early Stage (I/II) Catch Rate</span>
+          <span class="kpi-value">79.2%</span>
+          <span class="kpi-trend up-good">▲ Dramatically reduces stage III/IV presentation</span>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h3><span>🗺️</span> GIS Tribal Oral Cancer Epidemiology Map</h3>
+              <p>Live spatial clustering of OPMD & OSCC cases across tribal districts</p>
+            </div>
+            <span class="status-pill pending">LIVE SURVEILLANCE</span>
+          </div>
+          <div class="card-body">
+            <div class="tribal-map-box" id="tribalMapContainer">
+              <svg class="map-svg-canvas" viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                  </pattern>
+                  <radialGradient id="heatRed" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ef4444" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="heatAmber" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+                <path d="M 60,180 Q 150,110 240,160 T 420,130 T 620,190 T 560,280 T 220,290 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2" opacity="0.6"/>
+                <circle cx="180" cy="190" r="75" fill="url(#heatRed)" />
+                <circle cx="180" cy="190" r="6" fill="#b91c1c" />
+                <text x="192" y="194" font-size="11" font-weight="700" fill="#991b1b">Koraput High-Risk Belt (48 cases)</text>
+                <circle cx="340" cy="150" r="60" fill="url(#heatRed)" />
+                <circle cx="340" cy="150" r="5" fill="#b91c1c" />
+                <text x="352" y="154" font-size="11" font-weight="700" fill="#991b1b">Mayurbhanj Sector (34 cases)</text>
+                <circle cx="490" cy="170" r="55" fill="url(#heatAmber)" />
+                <circle cx="490" cy="170" r="5" fill="#d97706" />
+                <text x="502" y="174" font-size="11" font-weight="700" fill="#b45309">Dumka & Santhal Parganas (21 OPMD)</text>
+              </svg>
+            </div>
+            <div style="font-size:0.8rem; margin-top:0.75rem; color:var(--text-muted);">
+              <strong>Active Hotspot:</strong> Koraput & Bastar Border Belt | <strong>Primary Risk:</strong> Gutkha & Slaked lime quid
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h3><span>🚐</span> Mobile Screening Vans & Biopsy Kit Supply</h3>
+              <p>Logistics tracking for frontline diagnostic equipment</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div style="display:flex; flex-direction:column; gap:0.85rem;">
+              <div style="border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:0.85rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong>🚐 Mobile Van #03 (Koraput Sector)</strong>
+                  <span class="status-pill reviewed">ACTIVE SCREENING</span>
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.25rem;">
+                  Today's Route: Guma -> Machkund -> Pottangi | Screenings today: 64
+                </div>
+              </div>
+
+              <div style="border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:0.85rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong>📦 Sterile Punch Biopsy Kits Inventory</strong>
+                  <span style="font-weight:700; color:#10b981;">342 Kits in Stock</span>
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.25rem;">
+                  Distributed to 14 PHCs | Average replenishment cycle: 72 hours
+                </div>
+              </div>
+
+              <div style="border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:0.85rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong>👩‍⚕️ Trained ASHA Workers Active</strong>
+                  <span style="font-weight:700; color:var(--primary);">185 Certified</span>
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.25rem;">
+                  Completed module on AI camera positioning & oral cavity quadrant examination.
+                </div>
+              </div>
+
+              <button class="btn-primary btn-block" onclick="showToast('Exporting District Health Mission Epidemiology Report (PDF/Excel)...', 'info')">
+                <span>📑</span> Download State Surveillance Report
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Referral Modal -->
+  <div class="modal-backdrop" id="referralModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><span>🎟️</span> Ayushman Bharat Encrypted Tele-Referral Slip</h3>
+        <button class="modal-close" onclick="closeReferralModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:var(--radius-md); padding:1rem; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <span style="font-size:0.75rem; color:#166534; font-weight:700; text-transform:uppercase;">Encrypted Token ID</span>
+            <div style="font-size:1.25rem; font-weight:800; color:#14532d;">REF-849102</div>
+          </div>
+          <span class="status-pill pending">URGENT RED (Within 48h)</span>
+        </div>
+
+        <div class="findings-grid" style="margin-bottom:1rem;">
+          <div class="finding-item">
+            <span>Patient:</span>
+            <span class="val" id="modalPatientName">Sunita Soren</span>
+          </div>
+          <div class="finding-item">
+            <span>ABHA Health ID:</span>
+            <span class="val">42-8819-3012-9981</span>
+          </div>
+          <div class="finding-item">
+            <span>Origin Hamlet:</span>
+            <span class="val">Baripada Tribal Block</span>
+          </div>
+          <div class="finding-item">
+            <span>AI Risk Assessment:</span>
+            <span class="val" style="color:var(--risk-critical);">Suspicious OSCC (94.7%)</span>
+          </div>
+        </div>
+
+        <div style="border-top:1px dashed var(--border-color); padding-top:0.85rem; font-size:0.8rem; color:var(--text-muted);">
+          <p><strong>Assigned Tele-Triage Center:</strong> Primary Health Centre (PHC) & District Hospital Tele-Hub</p>
+          <p style="margin-top:0.35rem;">* Free patient transit voucher SMS auto-generated to Gram Panchayat ambulance coordinator.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeReferralModal()">Cancel</button>
+        <button class="btn-primary" onclick="confirmReferralDispatch()">
+          <span>📨</span> Transmit Referral & SMS Notification
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div>
+      <strong>AAROGYA DRISHTI (आरोग्य दृष्टि)</strong> • AI-Powered Tele-Oncology Platform for Early Oral Lesion Detection in Tribal Villages
+    </div>
+    <div class="footer-compliance">
+      <span class="compliance-badge">🛡️ Ayushman Bharat Digital Mission (ABDM) Compatible</span>
+      <span class="compliance-badge">🔐 End-to-End 256-Bit Encrypted Health Records</span>
+      <span class="compliance-badge">📶 Offline-Ready IndexedDB Storage Engine</span>
+      <span class="compliance-badge">🏛️ National Oral Health Programme (NOHP) Aligned</span>
+    </div>
+  </footer>
+  </div>
+
+  <!-- Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
