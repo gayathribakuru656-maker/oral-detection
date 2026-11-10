@@ -1,0 +1,301 @@
+[
+  {
+    "id": "AD-2026-6009",
+    "patientName": "anvisha sri",
+    "age": 19,
+    "gender": "Female",
+    "village": "sundruputtu",
+    "contact": "6305755011",
+    "habits": [],
+    "duration": "Initial screening",
+    "quadrant": "Hard & Soft Palate",
+    "mouthOpeningMm": 15,
+    "aiClass": "Homogeneous Leukoplakia (OPMD)",
+    "aiConfidence": 96.2,
+    "riskLevel": "warning",
+    "recommendedAction": "PHC Biopsy Screening + Habit De-addiction Counseling + 14-day clinical re-evaluation.",
+    "lesionCoords": {
+      "x": 15,
+      "y": 15,
+      "w": 280,
+      "h": 220,
+      "label": "Leukoplakia: 96.2%"
+    },
+    "probabilities": {
+      "oscc": 0,
+      "leukoplakia": 99.7,
+      "osmf": 0.3,
+      "erythroplakia": 0,
+      "benign": 0
+    },
+    "modelInfo": {
+      "id": "oralnet",
+      "name": "OralNet-DeepVision v2.4 (Multiclass CNN)",
+      "shortName": "OralNet-DeepVision v2.4",
+      "architecture": "Deep Convolutional Neural Network with Spatial Attention & Multi-Scale Feature Pyramid",
+      "sensitivity": "96.4%",
+      "specificity": "94.2%",
+      "f1Score": 0.952,
+      "latencyMs": 115
+    },
+    "assessmentStatus": "model-result",
+    "review": null,
+    "isCustomUpload": true,
+    "createdAt": "2026-11-06T13:29:10.335Z",
+    "createdBy": "asha@aarogya.local"
+  },
+  {
+    "id": "AD-2026-7860",
+    "patientName": "anvisha sri",
+    "age": 19,
+    "gender": "Female",
+    "village": "sundruputtu",
+    "contact": "6305755011",
+    "habits": [],
+    "duration": "Initial screening",
+    "quadrant": "Hard & Soft Palate",
+    "mouthOpeningMm": 15,
+    "aiClass": "Homogeneous Leukoplakia (OPMD)",
+    "aiConfidence": 96.2,
+    "riskLevel": "warning",
+    "recommendedAction": "PHC Biopsy Screening + Habit De-addiction Counseling + 14-day clinical re-evaluation.",
+    "lesionCoords": {
+      "x": 15,
+      "y": 15,
+      "w": 280,
+      "h": 220,
+      "label": "Leukoplakia: 96.2%"
+    },
+    "probabilities": {
+      "oscc": 0,
+      "leukoplakia": 99.7,
+      "osmf": 0.3,
+      "erythroplakia": 0,
+      "benign": 0
+    },
+    "modelInfo": {
+      "id": "oralnet",
+      "name": "OralNet-DeepVision v2.4 (Multiclass CNN)",
+      "shortName": "OralNet-DeepVision v2.4",
+      "architecture": "Deep Convolutional Neural Network with Spatial Attention & Multi-Scale Feature Pyramid",
+      "sensitivity": "96.4%",
+      "specificity": "94.2%",
+      "f1Score": 0.952,
+      "latencyMs": 115
+    },
+    "assessmentStatus": "model-result",
+    "review": null,
+    "isCustomUpload": true,
+    "createdAt": "2026-11-06T13:29:05.071Z",
+    "createdBy": "asha@aarogya.local"
+  },
+  {
+    "id": "AD-2026-4320",
+    "patientName": "anvisha sri",
+    "age": 19,
+    "gender": "Female",
+    "village": "sundruputtu",
+    "contact": "6305755011",
+    "habits": [],
+    "duration": "Initial screening",
+    "quadrant": "Hard & Soft Palate",
+    "mouthOpeningMm": 15,
+    "aiClass": "Homogeneous Leukoplakia (OPMD)",
+    "aiConfidence": 96.2,
+    "riskLevel": "warning",
+    "recommendedAction": "PHC Biopsy Screening + Habit De-addiction Counseling + 14-day clinical re-evaluation.",
+    "lesionCoords": {
+      "x": 15,
+      "y": 15,
+      "w": 280,
+      "h": 220,
+      "label": "Leukoplakia: 96.2%"
+    },
+    "probabilities": {
+      "oscc": 0,
+      "leukoplakia": 99.7,
+      "osmf": 0.3,
+      "erythroplakia": 0,
+      "benign": 0
+    },
+    "modelInfo": {
+      "id": "oralnet",
+      "name": "OralNet-DeepVision v2.4 (Multiclass CNN)",
+      "shortName": "OralNet-DeepVision v2.4",
+      "architecture": "Deep Convolutional Neural Network with Spatial Attention & Multi-Scale Feature Pyramid",
+      "sensitivity": "96.4%",
+      "specificity": "94.2%",
+      "f1Score": 0.952,
+      "latencyMs": 115
+    },
+    "assessmentStatus": "model-result",
+    "review": null,
+    "isCustomUpload": true,
+    "createdAt": "2026-11-06T13:29:01.501Z",
+    "createdBy": "asha@aarogya.local"
+  },
+  {
+    "id": "AD-2026-3605",
+    "patientName": "anvisha sri",
+    "age": 19,
+    "gender": "Female",
+    "village": "sundruputtu",
+    "contact": "6305755011",
+    "habits": [],
+    "duration": "Initial screening",
+    "quadrant": "Hard & Soft Palate",
+    "mouthOpeningMm": 15,
+    "aiClass": "Homogeneous Leukoplakia (OPMD)",
+    "aiConfidence": 96.2,
+    "riskLevel": "warning",
+    "recommendedAction": "PHC Biopsy Screening + Habit De-addiction Counseling + 14-day clinical re-evaluation.",
+    "lesionCoords": {
+      "x": 15,
+      "y": 15,
+      "w": 280,
+      "h": 220,
+      "label": "Leukoplakia: 96.2%"
+    },
+    "probabilities": {
+      "oscc": 0,
+      "leukoplakia": 99.7,
+      "osmf": 0.3,
+      "erythroplakia": 0,
+      "benign": 0
+    },
+    "modelInfo": {
+      "id": "oralnet",
+      "name": "OralNet-DeepVision v2.4 (Multiclass CNN)",
+      "shortName": "OralNet-DeepVision v2.4",
+      "architecture": "Deep Convolutional Neural Network with Spatial Attention & Multi-Scale Feature Pyramid",
+      "sensitivity": "96.4%",
+      "specificity": "94.2%",
+      "f1Score": 0.952,
+      "latencyMs": 115
+    },
+    "assessmentStatus": "model-result",
+    "review": null,
+    "isCustomUpload": true,
+    "createdAt": "2026-11-06T13:29:00.188Z",
+    "createdBy": "asha@aarogya.local"
+  },
+  {
+    "id": "AD-2026-0891",
+    "patientName": "Gayathri Nayak",
+    "age": 48,
+    "gender": "Female",
+    "village": "Bakuru Tribal Hamlet, Hukumpeta",
+    "abhaId": "91-4432-8871-2290",
+    "habits": [
+      "Khaini / Chewing Tobacco",
+      "Bidi / Chutta Smoking"
+    ],
+    "duration": "6 weeks",
+    "quadrant": "Left Buccal Mucosa",
+    "mouthOpeningMm": 34,
+    "aiClass": "Homogeneous Leukoplakia (OPMD)",
+    "aiConfidence": 89.4,
+    "riskLevel": "warning",
+    "recommendedAction": "PHC Biopsy Screening + Habit De-addiction Counseling",
+    "lesionCoords": {
+      "x": 180,
+      "y": 130,
+      "w": 140,
+      "h": 100,
+      "label": "Leukoplakia: 89.4%"
+    },
+    "createdAt": "2026-10-28T09:30:00.000Z",
+    "review": null
+  },
+  {
+    "id": "AD-2026-0904",
+    "patientName": "Sunita Soren",
+    "age": 54,
+    "gender": "Female",
+    "village": "Baripada Tribal Block, Mayurbhanj",
+    "abhaId": "42-8819-3012-9981",
+    "habits": [
+      "Betel Quid / Slaked Lime",
+      "Khaini / Chewing Tobacco",
+      "Raw Areca Nut (Supari)"
+    ],
+    "duration": "3 months (non-healing)",
+    "quadrant": "Right Lateral Border of Tongue",
+    "mouthOpeningMm": 28,
+    "aiClass": "Suspicious Ulcerative Lesion (Suspected OSCC)",
+    "aiConfidence": 94.7,
+    "riskLevel": "critical",
+    "recommendedAction": "URGENT Fast-Track Tele-Consultation & Wedge Biopsy Kit Dispatch",
+    "lesionCoords": {
+      "x": 160,
+      "y": 110,
+      "w": 160,
+      "h": 130,
+      "label": "High Risk OSCC: 94.7%"
+    },
+    "createdAt": "2026-10-28T11:15:00.000Z",
+    "review": {
+      "outcome": "specialist-review",
+      "auxiliaryTest": "toluidine-positive",
+      "notes": "Firm, indurated ulcer with everted edges on right lateral tongue. Palpable right submandibular lymph node ~1.5cm.",
+      "visualExam": true,
+      "palpation": true,
+      "nodeExam": true,
+      "kitRequestId": "PB-2026-904",
+      "dirty": false,
+      "reviewedAt": "2026-10-28T14:20:00.000Z"
+    }
+  },
+  {
+    "id": "AD-2026-0918",
+    "patientName": "Mangal Hansda",
+    "age": 32,
+    "gender": "Male",
+    "village": "Dumka Valley, Santhal Parganas",
+    "abhaId": "14-7721-9043-5561",
+    "habits": [
+      "Gutkha / Pan Masala"
+    ],
+    "duration": "1 year progressive",
+    "quadrant": "Left Buccal Mucosa",
+    "mouthOpeningMm": 17,
+    "aiClass": "Oral Submucous Fibrosis (OSMF) Grade III",
+    "aiConfidence": 91.8,
+    "riskLevel": "warning",
+    "recommendedAction": "Intralesional Steroid Therapy + Physiotherapy + Surgical Referral",
+    "lesionCoords": {
+      "x": 140,
+      "y": 90,
+      "w": 200,
+      "h": 140,
+      "label": "OSMF Fibrous Bands: 91.8%"
+    },
+    "createdAt": "2026-10-27T16:00:00.000Z",
+    "review": null
+  },
+  {
+    "id": "AD-2026-0925",
+    "patientName": "Ramesh Toppo",
+    "age": 26,
+    "gender": "Male",
+    "village": "Kunkuri Settlement, Jashpur",
+    "abhaId": "88-1290-7734-1102",
+    "habits": [],
+    "duration": "4 days",
+    "quadrant": "Lower / Upper Lip",
+    "mouthOpeningMm": 42,
+    "aiClass": "Minor Aphthous Stomatitis (Benign)",
+    "aiConfidence": 96.2,
+    "riskLevel": "safe",
+    "recommendedAction": "Topical soothing gel + 14-day spontaneous resolution follow-up",
+    "lesionCoords": {
+      "x": 210,
+      "y": 150,
+      "w": 80,
+      "h": 70,
+      "label": "Benign Aphthous: 96.2%"
+    },
+    "createdAt": "2026-10-27T10:45:00.000Z",
+    "review": null
+  }
+]

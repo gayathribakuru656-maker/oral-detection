@@ -1,0 +1,19 @@
+{
+  "name": "aarogya-drishti-oral-cancer-detection",
+  "version": "1.0.0",
+  "description": "AI-Assisted Oral Cancer Screening & Tele-Oncology Platform for Indigenous & Remote Villages",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "oral-cancer-detection",
+    "tele-oncology",
+    "ai-pathology",
+    "grad-cam",
+    "health-equity"
+  ],
+  "author": "Aarogya Drishti Health Mission",
+  "license": "ISC"
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="100%" height="100%">
+  <defs>
+    <radialGradient id="labialMucosa" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="60%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+    <radialGradient id="aphthousHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="40%" stop-color="#fde047"/>
+      <stop offset="75%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="500" height="400" fill="url(#labialMucosa)"/>
+
+  <!-- Lower Lip Vermilion & Labial Mucosa -->
+  <path d="M 50,140 Q 250,110 450,140 Q 430,300 250,330 Q 70,300 50,140 Z" fill="#f43f5e"/>
+
+  <!-- Minor Aphthous Ulcer: Well circumscribed, shallow, yellowish fibrinous center with prominent erythematous halo -->
+  <circle cx="250" cy="220" r="48" fill="url(#aphthousHalo)"/>
+  <circle cx="250" cy="220" r="28" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+  <circle cx="250" cy="220" r="20" fill="#fef9c3"/>
+
+  <!-- Normal mucosal capillary network -->
+  <path d="M 120,180 Q 180,210 200,240 M 340,190 Q 300,230 290,260" stroke="#be123c" stroke-width="1.5" fill="none" opacity="0.4"/>
+
+  <!-- Label Overlay -->
+  <rect x="20" y="350" width="270" height="35" rx="6" fill="#0f172a" opacity="0.85"/>
+  <text x="32" y="372" fill="#10b981" font-family="system-ui, sans-serif" font-size="12" font-weight="700">CLINICAL SAMPLE: BENIGN APHTHOUS</text>
+</svg>
